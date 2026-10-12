@@ -1,0 +1,45 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.quote cite {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--color-portfolio-text-muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-portfolio-surface);
+  border: 1px solid var(--color-border);
+}
+
+.stat dt {
+  font-size: 13px;
+  color: var(--color-portfolio-text-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 28px;
+}

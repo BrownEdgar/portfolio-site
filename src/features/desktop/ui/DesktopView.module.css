@@ -2,16 +2,18 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-desktop);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-desktop-bg);
+  background: radial-gradient(
+    circle at 50% 65%,
+    oklch(98.5% 0.006 95) 0%,
+    oklch(94.5% 0.015 95) 100%
+  );
   color: var(--color-desktop-text);
 }
 
-.link {
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-full);
-  background: var(--color-desktop-surface);
-  border: 1px solid var(--color-border);
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }

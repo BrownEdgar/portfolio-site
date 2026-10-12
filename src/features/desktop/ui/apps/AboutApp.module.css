@@ -1,0 +1,36 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 13px;
+  color: var(--color-desktop-text-muted);
+}
+
+.metaRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.metaRow dt {
+  font-weight: 500;
+}
+
+.metaRow dd {
+  margin: 0;
+}
+
+.paragraph {
+  font-size: 14px;
+  line-height: 1.6;
+}

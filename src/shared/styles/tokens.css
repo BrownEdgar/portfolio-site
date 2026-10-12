@@ -15,7 +15,17 @@
 
   --color-border: oklch(90% 0.01 95 / 0.4);
   --color-overlay: oklch(10% 0.01 265 / 0.65);
-  --color-focus-ring: oklch(75% 0.15 265);
+  /* Светлота подобрана так, чтобы контраст к --color-desktop-surface/--color-desktop-bg был ≥ 3:1 (WCAG 1.4.11) */
+  --color-focus-ring: oklch(58% 0.15 265);
+
+  /* Цвета кнопок управления окном (раздел 5) — своя палитра, не сэмплированная с референса */
+  --color-window-close: oklch(66% 0.19 25);
+  --color-window-minimize: oklch(80% 0.15 90);
+  --color-window-shade: oklch(74% 0.17 150);
+
+  /* Текст состояния ошибки — темнее, чем --color-window-close: этому тону нужен текстовый контраст
+     4.5:1 к поверхности, а не только 3:1, достаточный для некрупного UI-индикатора */
+  --color-error-text: oklch(56% 0.19 25);
 
   /* Отступы */
   --space-1: 4px;

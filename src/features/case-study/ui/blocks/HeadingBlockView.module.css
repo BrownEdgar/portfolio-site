@@ -1,0 +1,11 @@
+.heading {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.level2 {
+  font-size: 24px;
+}

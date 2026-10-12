@@ -1,0 +1,29 @@
+.edgeLight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 0 var(--edge-color, var(--color-focus-ring));
+  mix-blend-mode: plus-lighter;
+  mask-image: conic-gradient(
+    from var(--cursor-angle, 0deg) at center,
+    black 5%,
+    transparent 18%,
+    transparent 82%,
+    black 95%
+  );
+  opacity: clamp(
+    0,
+    calc(
+      (var(--edge-proximity, 0) - var(--edge-sensitivity, 20)) / (100 - var(--edge-sensitivity, 20))
+    ),
+    1
+  );
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeLight {
+    transition: none;
+  }
+}

@@ -16,10 +16,22 @@
   --base-tz: 0px;
   --delta-tz: 0px;
   --delta-ty: 0px;
+  --scatter-ty: 0px;
 
   margin-bottom: var(--cover-overlap);
-  transform: translateZ(calc(var(--base-tz) + var(--delta-tz))) translateY(var(--delta-ty));
-  transition: transform var(--duration-hover) var(--ease-standard);
+  transform: translateZ(calc(var(--base-tz) + var(--delta-tz)))
+    translateY(calc(var(--delta-ty) + var(--scatter-ty)));
+  transition:
+    transform var(--duration-hover) var(--ease-standard),
+    opacity var(--duration-hover) var(--ease-standard);
+}
+
+/* Остальные обложки «разбегаются» вниз и гаснут на время FLIP-перехода (раздел 4.9) */
+.scatter {
+  --scatter-ty: 600px;
+
+  opacity: 0;
+  pointer-events: none;
 }
 
 .item:last-child {
@@ -58,8 +70,8 @@
   }
 }
 
-/* Lift курсором — только на устройствах с точным указателем, без hover-залипания на тач */
-@media (hover: hover) and (pointer: fine) {
+/* Lift курсором — только на устройствах с точным указателем и не на мобильной раскладке (раздел 4.7) */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
   .item:has(.cover:hover) {
     --delta-tz: 80px;
   }
@@ -94,6 +106,11 @@
   outline-offset: 4px;
 }
 
+/* Обложка открытого кейса скрыта без анимации — её роль на время перехода играет клон (раздел 4.9) */
+.hidden {
+  visibility: hidden;
+}
+
 .coverImage {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -102,31 +119,45 @@
   box-shadow: 0 20px 60px oklch(10% 0.01 265 / 0.5);
 }
 
-/* Свечение у края карточки в сторону курсора — читает --edge-proximity/--cursor-angle из pointermove */
-.edgeLight {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 60px 0 var(--edge-color, var(--color-focus-ring));
-  mix-blend-mode: plus-lighter;
-  mask-image: conic-gradient(
-    from var(--cursor-angle, 0deg) at center,
-    black 5%,
-    transparent 18%,
-    transparent 82%,
-    black 95%
-  );
-  opacity: clamp(
-    0,
-    calc((var(--edge-proximity, 0) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity))),
-    1
-  );
-  transition: opacity var(--duration-fast) var(--ease-standard);
+/* Мобильная раскладка (раздел 4.7): горизонтальный scroll-snap вместо 3D-стопки, hover выключен */
+/* брейкпоинт синхронизирован с BREAKPOINT_MOBILE в shared/config/constants.ts */
+@media (max-width: 768px) {
+  .stack {
+    --mobile-card-width: 220px;
+
+    position: fixed;
+    inset: auto 0 72px 0;
+    transform: none;
+    width: 100%;
+    perspective: none;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-4);
+    padding-inline: calc(50% - (var(--mobile-card-width) / 2));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .item {
+    flex: 0 0 var(--mobile-card-width);
+    margin-bottom: 0;
+    transform: none;
+    scroll-snap-align: center;
+  }
+
+  .cover {
+    opacity: 0.55;
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+
+  .isActive .cover {
+    opacity: 1;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .edgeLight {
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .cover {
     transition: none;
   }
 }

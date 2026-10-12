@@ -8,6 +8,7 @@
 
 .scroller {
   height: 100dvh;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-behavior: smooth;

@@ -1,0 +1,11 @@
+.clone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  margin: 0;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  transform-origin: top left;
+}

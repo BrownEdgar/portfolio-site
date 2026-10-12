@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { X } from 'lucide-react'
 
 import { ROUTES } from '@/shared/config/routes'
 import { SOCIALS } from '@/shared/content/socials'
@@ -23,6 +24,14 @@ export const BottomBar = () => {
         data-cursor-label={UI_COPY.cursor.backToDesktop}
       >
         {UI_COPY.portfolio.backToDesktop}
+      </Link>
+      {/* На мобильных текстовая ссылка заменяется компактной кнопкой-крестиком (раздел 4.6) */}
+      <Link
+        className={s.mobileBackLink}
+        to={ROUTES.desktop}
+        aria-label={UI_COPY.cursor.backToDesktop}
+      >
+        <X className={s.mobileBackIcon} aria-hidden="true" />
       </Link>
       <div className={s.right}>
         <ul className={s.socials}>

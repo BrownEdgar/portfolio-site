@@ -1,0 +1,15 @@
+.spacer {
+  width: 100%;
+}
+
+.sm {
+  height: var(--space-5);
+}
+
+.md {
+  height: var(--space-7);
+}
+
+.lg {
+  height: var(--space-9);
+}

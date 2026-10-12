@@ -12,10 +12,15 @@ interface CaseSectionProps {
 
 // Один кейс в общем скроллере оверлея — контентная колонка с блоками (раздел 4.10)
 export const CaseSection = ({ project, sectionRef }: CaseSectionProps) => (
-  <section className={s.section} data-slug={project.slug} ref={sectionRef}>
+  <section
+    className={s.section}
+    data-slug={project.slug}
+    aria-label={project.title}
+    ref={sectionRef}
+  >
     <div className={s.content}>
       {project.blocks.map((block, index) => (
-        <Fragment key={index}>{renderBlock(block)}</Fragment>
+        <Fragment key={index}>{renderBlock(block, project)}</Fragment>
       ))}
     </div>
   </section>

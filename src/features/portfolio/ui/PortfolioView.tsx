@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { UI_COPY } from '@/shared/content/ui-copy'
 import type { Project } from '@/shared/content/types'
 
 import { BottomBar } from './BottomBar'
@@ -12,10 +13,11 @@ export const PortfolioView = () => {
   const [activeProject, setActiveProject] = useState<Project | null>(null)
 
   return (
-    <section className={s.view}>
+    <main className={s.view}>
+      <h1 className={s.visuallyHidden}>{UI_COPY.portfolio.heading}</h1>
       <MetaBlock project={activeProject} />
       <CoverStack onHoverProject={setActiveProject} />
       <BottomBar />
-    </section>
+    </main>
   )
 }

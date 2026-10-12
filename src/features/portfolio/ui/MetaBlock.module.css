@@ -46,3 +46,11 @@
     transition: none;
   }
 }
+
+/* брейкпоинт синхронизирован с BREAKPOINT_MOBILE в shared/config/constants.ts */
+@media (max-width: 768px) {
+  .block {
+    top: 24px;
+    left: 24px;
+  }
+}

@@ -1,0 +1,219 @@
+.dockNav {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+  z-index: var(--z-desktop);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 100%);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 40px oklch(10% 0.01 265 / 0.1),
+    0 2px 8px oklch(10% 0.01 265 / 0.04),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* При активном движении курсора отключаем CSS transition, чтобы анимация следовала за курсором мгновенно (120 FPS) */
+.dock:hover .tile,
+.dock:hover .item {
+  transition: none;
+}
+
+.item {
+  --dock-scale: 1;
+
+  /* Множитель margin подобран глазами так, чтобы соседи не слипались при максимальном масштабе 1.3 */
+  margin-inline: calc((var(--dock-scale) - 1) * 16px);
+  transition: margin-inline var(--duration-fast) var(--ease-standard);
+  will-change: margin-inline;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.tile {
+  --dock-tile-color: var(--color-desktop-text-muted);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  background: transparent;
+  transform: scale(var(--dock-scale));
+  transform-origin: bottom center;
+  transition: transform var(--duration-fast) var(--ease-standard);
+  will-change: transform;
+}
+
+.iconImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px oklch(10% 0.01 265 / 0.12));
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-desktop-surface);
+}
+
+/* Кнопка с тремя точками справа от дока */
+.moreButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    0 0 32px rgba(186, 164, 255, 0.5),
+    0 0 18px rgba(255, 175, 205, 0.4),
+    0 16px 36px oklch(10% 0.01 265 / 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.moreButton:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 42px rgba(186, 164, 255, 0.75),
+    0 0 24px rgba(255, 175, 205, 0.65),
+    0 20px 42px oklch(10% 0.01 265 / 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+.moreDots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.moreDot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: rgba(130, 135, 155, 0.6);
+  transition:
+    height var(--duration-fast) var(--ease-standard),
+    width var(--duration-fast) var(--ease-standard);
+}
+
+.soundWave1 {
+  width: 3.5px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: rgba(130, 135, 155, 0.75);
+  animation: wavePulse 1s ease-in-out infinite alternate;
+}
+
+.soundWave2 {
+  width: 3.5px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: rgba(130, 135, 155, 0.75);
+  animation: wavePulse 0.75s ease-in-out 0.2s infinite alternate;
+}
+
+.soundWave3 {
+  width: 3.5px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(130, 135, 155, 0.75);
+  animation: wavePulse 0.9s ease-in-out 0.4s infinite alternate;
+}
+
+@keyframes wavePulse {
+  0% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.45);
+  }
+}
+
+/* Подпись-подсказка над плиткой — видна на hover и при клавиатурном фокусе */
+.label {
+  position: absolute;
+  bottom: calc(100% + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-desktop-text);
+  color: var(--color-desktop-surface);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.button:hover .label,
+.button:focus-visible .label {
+  opacity: 1;
+}
+
+.indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  margin-top: 4px;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.indicatorActive {
+  background: #18181b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .tile,
+  .label {
+    transition: none;
+  }
+}

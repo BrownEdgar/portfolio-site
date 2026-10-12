@@ -1,15 +1,27 @@
-import { Link } from 'react-router'
-
-import { ROUTES } from '@/shared/config/routes'
+import { APPS } from '@/shared/content/apps'
 import { UI_COPY } from '@/shared/content/ui-copy'
 
+import { APP_VIEWS } from '../lib/app-registry'
+import { Dock } from './Dock'
 import s from './DesktopView.module.css'
+import { WindowFrame } from './WindowFrame'
 
-// Заглушка рабочего стола — окна и док появятся в шагах 10–12
+const WINDOW_APPS = APPS.filter((app) => app.href === undefined)
+
+// Рабочий стол: окна (их открывает док) + сам док внизу экрана
 export const DesktopView = () => (
   <main className={s.view}>
-    <Link className={s.link} to={ROUTES.work}>
-      {UI_COPY.desktop.openWorkLink}
-    </Link>
+    <h1 className={s.visuallyHidden}>{UI_COPY.desktop.heading}</h1>
+    {WINDOW_APPS.map((app) => {
+      const AppView = APP_VIEWS[app.id]
+      if (!AppView) return null
+
+      return (
+        <WindowFrame key={app.id} appId={app.id} title={app.label}>
+          <AppView />
+        </WindowFrame>
+      )
+    })}
+    <Dock />
   </main>
 )

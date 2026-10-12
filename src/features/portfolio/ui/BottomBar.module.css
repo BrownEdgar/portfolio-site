@@ -22,6 +22,30 @@
   justify-self: center;
 }
 
+.mobileBackLink {
+  display: none;
+}
+
+/* брейкпоинт синхронизирован с BREAKPOINT_MOBILE в shared/config/constants.ts */
+@media (max-width: 768px) {
+  .backLink {
+    display: none;
+  }
+
+  .mobileBackLink {
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-portfolio-text);
+  }
+}
+
+.mobileBackIcon {
+  width: 18px;
+  height: 18px;
+}
+
 .right {
   justify-self: end;
   display: flex;
