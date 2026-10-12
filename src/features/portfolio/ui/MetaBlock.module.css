@@ -1,0 +1,48 @@
+.block {
+  position: fixed;
+  top: 56px;
+  left: 60px;
+  z-index: var(--z-portfolio);
+  display: grid;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.visible {
+  opacity: 1;
+}
+
+/* Оба слоя лежат в одной ячейке грида — переключение прозрачности даёт кроссфейд без мерцания */
+.layer {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--duration-crossfade) var(--ease-standard);
+}
+
+.layerActive {
+  opacity: 1;
+}
+
+.year {
+  display: block;
+  font-size: 13px;
+  color: var(--color-portfolio-text-muted);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--color-portfolio-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .layer {
+    transition: none;
+  }
+}

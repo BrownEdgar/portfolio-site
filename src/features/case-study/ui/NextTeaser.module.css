@@ -1,0 +1,29 @@
+.teaser {
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-portfolio-text-muted);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.button:hover,
+.button:focus-visible {
+  color: var(--color-portfolio-text);
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+}
+
+.end {
+  color: var(--color-portfolio-text-muted);
+}

@@ -1,0 +1,40 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-case-study);
+  background: var(--color-portfolio-bg);
+  color: var(--color-portfolio-text);
+}
+
+.scroller {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller {
+    scroll-behavior: auto;
+  }
+}
+
+.close {
+  position: fixed;
+  top: var(--space-5);
+  right: var(--space-5);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-portfolio-surface);
+  border: 1px solid var(--color-border);
+}
+
+.closeIcon {
+  width: 18px;
+  height: 18px;
+}

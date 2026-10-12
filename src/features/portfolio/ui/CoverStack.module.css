@@ -1,0 +1,132 @@
+.stack {
+  /* Шаг глубины и величина перекрытия — визуальные константы стопки, подбираются глазами */
+  --depth-step: 80px;
+  --cover-overlap: -520px;
+
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(1000px, 92vw);
+  perspective: 1000px;
+  perspective-origin: 50% 80%;
+}
+
+.item {
+  --base-tz: 0px;
+  --delta-tz: 0px;
+  --delta-ty: 0px;
+
+  margin-bottom: var(--cover-overlap);
+  transform: translateZ(calc(var(--base-tz) + var(--delta-tz))) translateY(var(--delta-ty));
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+/* Глубина считается от конца стопки (ближней обложки) — не зависит от числа карточек */
+.item:nth-last-child(1) {
+  --base-tz: 0px;
+}
+.item:nth-last-child(2) {
+  --base-tz: calc(var(--depth-step) * -1);
+}
+.item:nth-last-child(3) {
+  --base-tz: calc(var(--depth-step) * -2);
+}
+.item:nth-last-child(4) {
+  --base-tz: calc(var(--depth-step) * -3);
+}
+.item:nth-last-child(5) {
+  --base-tz: calc(var(--depth-step) * -4);
+}
+.item:nth-last-child(6) {
+  --base-tz: calc(var(--depth-step) * -5);
+}
+.item:nth-last-child(7) {
+  --base-tz: calc(var(--depth-step) * -6);
+}
+.item:nth-last-child(8) {
+  --base-tz: calc(var(--depth-step) * -7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}
+
+/* Lift курсором — только на устройствах с точным указателем, без hover-залипания на тач */
+@media (hover: hover) and (pointer: fine) {
+  .item:has(.cover:hover) {
+    --delta-tz: 80px;
+  }
+
+  .item:has(.cover:hover) ~ .item {
+    --delta-tz: 300px;
+    --delta-ty: 500px;
+  }
+}
+
+/* То же самое поведение по клавиатурному фокусу, независимо от типа указателя */
+.item:has(.cover:focus-visible) {
+  --delta-tz: 80px;
+}
+
+.item:has(.cover:focus-visible) ~ .item {
+  --delta-tz: 300px;
+  --delta-ty: 500px;
+}
+
+.cover {
+  --edge-sensitivity: 20;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.cover:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.coverImage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px oklch(10% 0.01 265 / 0.5);
+}
+
+/* Свечение у края карточки в сторону курсора — читает --edge-proximity/--cursor-angle из pointermove */
+.edgeLight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 0 var(--edge-color, var(--color-focus-ring));
+  mix-blend-mode: plus-lighter;
+  mask-image: conic-gradient(
+    from var(--cursor-angle, 0deg) at center,
+    black 5%,
+    transparent 18%,
+    transparent 82%,
+    black 95%
+  );
+  opacity: clamp(
+    0,
+    calc((var(--edge-proximity, 0) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity))),
+    1
+  );
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeLight {
+    transition: none;
+  }
+}

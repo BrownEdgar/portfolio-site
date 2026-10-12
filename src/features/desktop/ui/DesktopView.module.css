@@ -1,0 +1,17 @@
+.view {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-desktop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-desktop-bg);
+  color: var(--color-desktop-text);
+}
+
+.link {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-desktop-surface);
+  border: 1px solid var(--color-border);
+}

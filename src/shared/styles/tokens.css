@@ -1,0 +1,52 @@
+/* Токены проекта: единственный источник цветов, отступов, тайминга и z-index */
+
+:root {
+  /* Цвета — светлая поверхность рабочего стола */
+  --color-desktop-bg: oklch(96% 0.012 95);
+  --color-desktop-surface: oklch(99% 0.004 95);
+  --color-desktop-text: oklch(22% 0.01 95);
+  --color-desktop-text-muted: oklch(50% 0.01 95);
+
+  /* Цвета — тёмная поверхность Portfolio и кейса */
+  --color-portfolio-bg: oklch(16% 0.015 265);
+  --color-portfolio-surface: oklch(22% 0.015 265 / 0.7);
+  --color-portfolio-text: oklch(97% 0.01 95);
+  --color-portfolio-text-muted: oklch(68% 0.02 265);
+
+  --color-border: oklch(90% 0.01 95 / 0.4);
+  --color-overlay: oklch(10% 0.01 265 / 0.65);
+  --color-focus-ring: oklch(75% 0.15 265);
+
+  /* Отступы */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Радиусы */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Тайминги: длительности подобраны под раздел 4 спеки */
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-crossfade: 450ms;
+  --duration-scatter: 400ms;
+  --duration-flip: 500ms;
+  --duration-hover: 600ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Шкала z-index слоёв: desktop < portfolio < case-study < cursor */
+  --z-desktop: 1;
+  --z-portfolio: 10;
+  --z-case-study: 20;
+  --z-cursor: 30;
+}

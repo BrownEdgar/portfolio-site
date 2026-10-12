@@ -1,0 +1,15 @@
+.section {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px var(--space-5) 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}

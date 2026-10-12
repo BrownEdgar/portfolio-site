@@ -1,0 +1,31 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 720px;
+}
+
+.summary {
+  font-size: 18px;
+}
+
+.role {
+  color: var(--color-portfolio-text-muted);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--color-portfolio-text-muted);
+}
+
+.list li::after {
+  content: '·';
+  margin-left: var(--space-2);
+}
+
+.list li:last-child::after {
+  content: '';
+  margin-left: 0;
+}
