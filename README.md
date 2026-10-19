@@ -19,10 +19,17 @@ Scripts:
 
 ## Environment variables
 
-Copy `.env.example` to `.env`:
+Copy `.env.example` to `.env`. The Contact app sends through
+[EmailJS](https://www.emailjs.com) directly from the browser — no backend needed:
 
-- `VITE_CONTACT_ENDPOINT` — where the desktop Contact app posts its form (e.g. a Formspree or
-  Web3Forms endpoint). Without it, the form shows a configuration error instead of crashing.
+- `VITE_EMAILJS_SERVICE_ID` — from Email Services (connect your Gmail there)
+- `VITE_EMAILJS_TEMPLATE_ID` — from Email Templates (template variables used:
+  `from_name`, `from_email`, `reply_to`, `subject`, `message`)
+- `VITE_EMAILJS_PUBLIC_KEY` — from Account → API Keys
+
+Without any of the three, the form shows a configuration error instead of crashing. In the
+EmailJS template settings, set **To Email** to your own address (not a form field, so it can't be
+redirected) and **Reply To** to `{{reply_to}}`.
 
 ## Replacing mock content
 
@@ -31,7 +38,6 @@ swapping mock for the real thing means editing these files, no component changes
 
 - `profile.ts` — About text
 - `experience.ts` — work history
-- `awards.ts` — awards table (year | title | project)
 - `gallery.ts` — Gallery app images
 - `showreel.ts` — Reel app video (set `src` to replace the mock poster-and-play-icon placeholder)
 - `book.ts` — Book app pages

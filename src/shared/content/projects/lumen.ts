@@ -10,7 +10,7 @@ export const lumen: Project = {
   order: 3,
   accent: '#ffd23d',
   cover: {
-    src: '/media/mock/cover-lumen.svg',
+    src: '/media/covers/cover-lumen.webp',
     alt: 'Mock cover for the Lumen project',
     width: 1000,
     height: 625,
@@ -18,7 +18,7 @@ export const lumen: Project = {
   blocks: [
     {
       type: 'hero',
-      src: '/media/mock/cover-lumen.svg',
+      src: '/media/covers/cover-lumen.webp',
       alt: 'Lumen case study hero image',
       width: 1000,
       height: 625,

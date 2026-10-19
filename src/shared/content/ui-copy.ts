@@ -12,11 +12,6 @@ export const UI_COPY = {
         roleLabel: 'Role',
         locationLabel: 'Location',
       },
-      awards: {
-        yearHeader: 'Year',
-        titleHeader: 'Award',
-        projectHeader: 'Project',
-      },
       experience: {
         periodLabel: 'Period',
       },
@@ -36,7 +31,7 @@ export const UI_COPY = {
       contact: {
         fromLabel: 'From',
         fromPlaceholder: 'Your name',
-        emailLabel: 'Email',
+        emailLabel: 'Your Email',
         emailPlaceholder: 'you@example.com',
         subjectLabel: 'Subject',
         subjectPlaceholder: 'What is this about?',

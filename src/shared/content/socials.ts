@@ -7,7 +7,12 @@ export interface SocialLink {
 }
 
 export const SOCIALS: SocialLink[] = [
-  { id: 'github', label: 'GitHub', href: '#', icon: 'github-icon' },
-  { id: 'discord', label: 'Discord', href: '#', icon: 'discord-icon' },
-  { id: 'bluesky', label: 'Bluesky', href: '#', icon: 'bluesky-icon' },
+  { id: 'github', label: 'GitHub', href: 'https://github.com/BrownEdgar', icon: 'github-icon' },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/edgar-nikoghosjan',
+    icon: 'linkedin-icon',
+  },
+  { id: 'email', label: 'Email', href: 'mailto:nikogosjanedgar@gmail.com', icon: 'email-icon' },
 ]

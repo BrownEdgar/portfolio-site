@@ -1,6 +1,8 @@
 .image {
   display: block;
+  object-fit: cover;
 }
+
 
 .full {
   width: 100vw;

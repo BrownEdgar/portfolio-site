@@ -44,6 +44,7 @@ export const WindowFrame = ({ appId, title, children }: WindowFrameProps) => {
   const isMobile = useMediaQuery(MOBILE_QUERY)
 
   const frameRef = useRef<HTMLDivElement>(null)
+  const titleBarRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<DragState | null>(null)
 
   if (!windowState || !windowState.open || windowState.minimized) return null
@@ -51,12 +52,12 @@ export const WindowFrame = ({ appId, title, children }: WindowFrameProps) => {
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     raiseWindow(appId)
     if (isMobile) return
-    // Клик по кнопке в шапке не должен начинать драг — иначе setPointerCapture на frame
+    // Клик по кнопке в шапке не должен начинать драг — иначе setPointerCapture на titleBar
     // перехватывает последующий pointerup и клик по кнопке не долетает до её onClick
     if ((event.target as HTMLElement).closest('button')) return
 
-    const frame = frameRef.current
-    if (!frame) return
+    const titleBar = titleBarRef.current
+    if (!titleBar) return
 
     dragRef.current = {
       pointerId: event.pointerId,
@@ -67,7 +68,7 @@ export const WindowFrame = ({ appId, title, children }: WindowFrameProps) => {
       x: windowState.x,
       y: windowState.y,
     }
-    frame.setPointerCapture(event.pointerId)
+    titleBar.setPointerCapture(event.pointerId)
   }
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -88,10 +89,10 @@ export const WindowFrame = ({ appId, title, children }: WindowFrameProps) => {
 
   const handlePointerUp = () => {
     const drag = dragRef.current
-    const frame = frameRef.current
-    if (!drag || !frame) return
+    const titleBar = titleBarRef.current
+    if (!drag || !titleBar) return
 
-    frame.releasePointerCapture(drag.pointerId)
+    titleBar.releasePointerCapture(drag.pointerId)
     moveWindow(appId, drag.x, drag.y)
     dragRef.current = null
   }
@@ -111,6 +112,7 @@ export const WindowFrame = ({ appId, title, children }: WindowFrameProps) => {
       style={frameStyle}
     >
       <div
+        ref={titleBarRef}
         className={s.titleBar}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}

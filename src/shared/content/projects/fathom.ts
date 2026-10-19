@@ -10,7 +10,7 @@ export const fathom: Project = {
   order: 5,
   accent: '#2fcf8e',
   cover: {
-    src: '/media/mock/cover-fathom.svg',
+    src: '/media/covers/cover-fathom.webp',
     alt: 'Mock cover for the Fathom project',
     width: 1000,
     height: 625,
@@ -18,7 +18,7 @@ export const fathom: Project = {
   blocks: [
     {
       type: 'hero',
-      src: '/media/mock/cover-fathom.svg',
+      src: '/media/covers/cover-fathom.webp',
       alt: 'Fathom case study hero image',
       width: 1000,
       height: 625,

@@ -4,7 +4,6 @@ import { Link } from 'react-router'
 
 import { APPS } from '@/shared/content/apps'
 import { cx } from '@/shared/lib/cx'
-import { useAudioStore } from '@/shared/lib/audio.store'
 import { useWindowsStore } from '@/shared/lib/windows.store'
 
 import { DOCK_ICONS } from '../lib/icon-registry'
@@ -16,8 +15,7 @@ import s from './Dock.module.css'
 export const Dock = () => {
   const windows = useWindowsStore((state) => state.windows)
   const openWindow = useWindowsStore((state) => state.openWindow)
-  const isAudioPlaying = useAudioStore((state) => state.isPlaying)
-  const toggleAudio = useAudioStore((state) => state.toggle)
+
   const itemsRef = useRef(new Map<string, HTMLLIElement>())
   const rafId = useRef<number | null>(null)
 
@@ -114,19 +112,6 @@ export const Dock = () => {
           )
         })}
       </ul>
-      <button
-        type="button"
-        className={s.moreButton}
-        onClick={toggleAudio}
-        aria-label={isAudioPlaying ? 'Mute background music' : 'Play background music'}
-        title={isAudioPlaying ? 'Mute music' : 'Play music'}
-      >
-        <span className={s.moreDots} aria-hidden="true">
-          <span className={isAudioPlaying ? s.soundWave1 : s.moreDot} />
-          <span className={isAudioPlaying ? s.soundWave2 : s.moreDot} />
-          <span className={isAudioPlaying ? s.soundWave3 : s.moreDot} />
-        </span>
-      </button>
     </nav>
   )
 }

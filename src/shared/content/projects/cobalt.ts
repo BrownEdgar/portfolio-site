@@ -10,7 +10,7 @@ export const cobalt: Project = {
   order: 4,
   accent: '#3d5bff',
   cover: {
-    src: '/media/mock/cover-cobalt.svg',
+    src: '/media/covers/cover-cobalt.webp',
     alt: 'Mock cover for the Cobalt project',
     width: 1000,
     height: 625,
@@ -18,7 +18,7 @@ export const cobalt: Project = {
   blocks: [
     {
       type: 'hero',
-      src: '/media/mock/cover-cobalt.svg',
+      src: '/media/covers/cover-cobalt.webp',
       alt: 'Cobalt case study hero image',
       width: 1000,
       height: 625,

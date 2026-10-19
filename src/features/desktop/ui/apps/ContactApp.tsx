@@ -25,7 +25,7 @@ const INITIAL_FORM: ContactFormState = {
   confirm: '',
 }
 
-// Окно Contact — форма с антиспам-подтверждением «введите send» и отправкой на VITE_CONTACT_ENDPOINT (раздел 5)
+// Окно Contact — форма с антиспам-подтверждением «введите send» и отправкой через EmailJS напрямую из браузера (раздел 5)
 export const ContactApp = () => {
   const copy = UI_COPY.desktop.apps.contact
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM)
@@ -45,8 +45,10 @@ export const ContactApp = () => {
     event.preventDefault()
     if (!isConfirmed || isSending) return
 
-    const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT
-    if (!endpoint) {
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    if (!serviceId || !templateId || !publicKey) {
       setStatus('error')
       setErrorMessage(copy.misconfiguredMessage)
       return
@@ -54,14 +56,20 @@ export const ContactApp = () => {
 
     setStatus('sending')
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: form.from,
-          email: form.email,
-          subject: form.subject,
-          message: form.message,
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          template_params: {
+            from_name: form.from,
+            from_email: form.email,
+            reply_to: form.email,
+            subject: form.subject,
+            message: form.message,
+          },
         }),
       })
       if (!response.ok) throw new Error('contact request failed')

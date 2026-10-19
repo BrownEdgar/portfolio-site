@@ -6,12 +6,13 @@ export interface Profile {
 }
 
 export const PROFILE: Profile = {
-  name: 'Jordan Vale',
-  role: 'Product & interaction designer',
-  location: 'Based in Lisbon, working with teams worldwide',
+  name: 'Edgar Nikoghosyan',
+  role: 'Senior Full-Stack JavaScript Engineer',
+  location: 'Yerevan, Armenia — open to remote, on-site or hybrid work worldwide',
   paragraphs: [
-    'I design interfaces for products that people use every day — booking flows, dashboards, onboarding. My focus is the gap between a working prototype and something that feels inevitable.',
-    'Before going independent I spent six years inside product teams at early-stage startups, shipping fast and learning what breaks at scale. These days I partner with a handful of teams at a time, usually for a single release cycle.',
-    'Outside of client work I keep a small studio practice: generative posters, type experiments, the occasional woodworking project.',
+    'Full-stack JavaScript engineer with 7+ years of experience owning a product end-to-end — UI, APIs, data modeling and infrastructure. The last year has been focused on React/Next.js and Node.js paired with AI features: RAG pipelines, vector search, and LLM API integration (Claude).',
+    "At Orange-Lab I was the sole engineer behind two production platforms from scratch — a telehealth product and a multi-agent orchestration system — owning architecture, backend, frontend and deployment. Before that I led a remote team at AraratChess LLC, splitting a monolithic backend into microservices.",
+    'Outside of client work I founded and ran CUBE SOLUTIONS, a coding school where I taught the MERN stack to 400+ students, from fundamentals to production-ready applications. Leading that team and mentoring juniors on real projects shaped how I work with people now: clear communication, hands-on mentoring, and being comfortable owning a project end-to-end, solo or as part of a team.',
+    "When I'm not at the keyboard: I read a lot and keep a fairly large personal library, stay active with regular sports, and keep an ant colony at home — watching a formicarium grow turns out to have a lot in common with debugging a distributed system.",
   ],
 }

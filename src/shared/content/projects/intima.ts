@@ -1,0 +1,140 @@
+import type { Project } from '../types'
+
+export const intima: Project = {
+  slug: 'intima',
+  title: 'Intima',
+  subtitle: 'Redefining sexology and confidential wellness care',
+  company: 'Intima Health',
+  type: 'Digital Health Platform',
+  year: 2026,
+  order: 1,
+  accent: '#e07a5f',
+  cover: {
+    src: '/media/intima/intima-cover.webp',
+    alt: 'Intima digital platform cover',
+    width: 1440,
+    height: 900,
+  },
+  blocks: [
+    {
+      type: 'hero',
+      src: '/media/intima/hero-intima.webp',
+      alt: 'Intima digital platform hero presentation',
+      width: 1440,
+      height: 900,
+    },
+    {
+      type: 'intro',
+      summary:
+        'Intima is a specialized digital clinic and knowledge platform engineered to eliminate stigma, anxiety, and friction in accessing sexology and relational wellness care.',
+      role: 'Lead Product Designer',
+      team: ['Product Strategy', 'UI/UX Design', 'Medical Advisory Board', 'Frontend Engineering'],
+      deliverables: [
+        'End-to-End Platform UX',
+        'Editorial Knowledge Hub',
+        'Specialist Directory & Matching',
+        'Confidential Intake Flow',
+        'Design System & Tokens',
+      ],
+    },
+    { type: 'heading', level: 1, text: 'Context & The Stigma Gap' },
+    {
+      type: 'text',
+      text: 'Traditional healthcare models treat sexology with either clinical coldness or awkward taboos. Users struggling with intimate wellness—desire discrepancies, performance anxiety, relationship crises, or somatic tension—often postpone seeking help for years.\n\nOur challenge was to craft a digital sanctuary: a medically credible, stigma-free platform where radical privacy is built into the architecture from day one (anonymous sessions, zero mandatory real-name exposure, and discreet notifications).',
+    },
+    {
+      type: 'video-full',
+      src: '/media/intima/intima-walkthrough-home.webm',
+      poster: '/media/intima/poster-walkthrough-home.webp',
+      alt: 'Full walkthrough of the Intima home experience and core value proposition',
+    },
+    { type: 'heading', level: 2, text: 'Editorial Knowledge as the Front Door' },
+    {
+      type: 'text',
+      text: 'Most patients do not jump immediately into booking a session; they begin with anxious late-night questions. We positioned the Editorial Knowledge Hub as the natural front door to the platform.\n\nEvery guide is authored by certified sexologists and organized into intuitive thematic pills—from "Myths and Facts" to "Desire & Libido", "Couples Therapy", and "Recovery". The warm, non-judgmental typography and pill-shaped category chips foster curiosity and psychological safety.',
+    },
+    {
+      type: 'image-full',
+      variant: 'full',
+      src: '/media/intima/intima-blog-overview.webp',
+      alt: 'Intima Editorial Knowledge Hub with topic category filters',
+      width: 1440,
+      height: 900,
+    },
+    {
+      type: 'video',
+      src: '/media/intima/intima-walkthrough-blog.webm',
+      poster: '/media/intima/poster-walkthrough-blog.webp',
+      alt: 'Interactive topic navigation and article browsing in the Intima blog',
+    },
+    { type: 'heading', level: 2, text: 'Discovery & Matching Architecture' },
+    {
+      type: 'text',
+      text: 'Finding the right mental health professional is notoriously intimidating. We developed a multi-layered discovery experience: users can filter by therapeutic modalities, gender, language, and specific concerns, or take a guided matching questionnaire.',
+    },
+    {
+      type: 'image-full',
+      variant: 'capped',
+      src: '/media/intima/intima-catalog.webp',
+      alt: 'Specialist catalog view with active filter controls',
+      width: 1440,
+      height: 900,
+    },
+    {
+      type: 'video',
+      src: '/media/intima/intima-walkthrough-catalog.webm',
+      poster: '/media/intima/poster-walkthrough-catalog.webp',
+      alt: 'Browsing and filtering verified practitioners in the catalog',
+    },
+    { type: 'heading', level: 2, text: 'The Trust Architecture: Verified Practitioner Profiles' },
+    {
+      type: 'text',
+      text: 'In sensitive health services, transparency builds comfort. Each practitioner profile highlights verified credentials, years in clinical practice, supervisory board confirmations, and authentic client feedback.\n\nPatients can choose between video, audio-only, or structured chat formats, ensuring they maintain control over their comfort level and anonymity.',
+    },
+    {
+      type: 'scroll-video',
+      src: '/media/intima/intima-walkthrough-specialist.webm',
+      poster: '/media/intima/poster-walkthrough-specialist.webp',
+    },
+    {
+      type: 'image-full',
+      variant: 'capped',
+      src: '/media/intima/intima-specialist.webp',
+      alt: 'Detailed specialist profile displaying clinical qualifications and trust metrics',
+      width: 1440,
+      height: 900,
+    },
+    { type: 'heading', level: 2, text: 'Mobile-First Patient Journey & Clinical Tools' },
+    {
+      type: 'text',
+      text: 'To support users seeking discreet advice on mobile devices, every touchpoint was engineered for thumb-friendly clarity—from AI triage and diagnostic self-reflection to the Sexology A-Z glossary and anonymous client feedback.',
+    },
+    {
+      type: 'image-grid',
+      items: [
+        {
+          src: '/media/intima/intima-mobile-tests.webp',
+          alt: 'Interactive relationship and psychological assessment tests',
+          width: 422,
+          height: 780,
+        },
+        {
+          src: '/media/intima/intima-mobile-glossary.webp',
+          alt: 'Sexology A-Z glossary and clinical directory',
+          width: 425,
+          height: 777,
+        },
+        {
+          src: '/media/intima/intima-mobile-reviews.webp',
+          alt: 'Anonymous client reviews and aggregated rating distribution',
+          width: 427,
+          height: 698,
+        },
+      ],
+    },
+    { type: 'heading', level: 2, text: 'Results & Impact' },
+    { type: 'html', component: 'stat-grid' },
+    { type: 'html', component: 'team-quote' },
+    { type: 'spacer', size: 'lg' },
+  ],
+}

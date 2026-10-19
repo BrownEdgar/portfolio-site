@@ -10,7 +10,7 @@ export const nimbus: Project = {
   order: 2,
   accent: '#3da9ff',
   cover: {
-    src: '/media/mock/cover-nimbus.svg',
+    src: '/media/covers/cover-nimbus.webp',
     alt: 'Mock cover for the Nimbus project',
     width: 1000,
     height: 625,
@@ -18,7 +18,7 @@ export const nimbus: Project = {
   blocks: [
     {
       type: 'hero',
-      src: '/media/mock/cover-nimbus.svg',
+      src: '/media/covers/cover-nimbus.webp',
       alt: 'Nimbus case study hero image',
       width: 1000,
       height: 625,
