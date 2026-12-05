@@ -31,6 +31,14 @@ export const IntroBlockView = ({ block, accent }: IntroBlockViewProps) => {
         <p className={s.summary}>{block.summary}</p>
         <span className={s.label}>{UI_COPY.caseStudy.intro.roleLabel}</span>
         <p className={s.role}>{block.role}</p>
+        {block.link && (
+          <>
+            <span className={s.label}>{UI_COPY.caseStudy.intro.websiteLabel}</span>
+            <a className={s.link} href={block.link.href} target="_blank" rel="noopener noreferrer">
+              {block.link.label}
+            </a>
+          </>
+        )}
         <EdgeLight />
       </div>
       <div

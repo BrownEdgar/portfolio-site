@@ -2,11 +2,13 @@
   /* Шаг глубины и величина перекрытия — визуальные константы стопки, подбираются глазами */
   --depth-step: 80px;
   --cover-overlap: -520px;
+  --scroll-y: 0px;
 
   position: fixed;
   left: 50%;
   bottom: 0;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(var(--scroll-y));
+  transition: transform var(--duration-hover) var(--ease-standard);
   width: min(1000px, 92vw);
   perspective: 1000px;
   perspective-origin: 50% 80%;
@@ -63,8 +65,21 @@
 .item:nth-last-child(8) {
   --base-tz: calc(var(--depth-step) * -7);
 }
+.item:nth-last-child(9) {
+  --base-tz: calc(var(--depth-step) * -8);
+}
+.item:nth-last-child(10) {
+  --base-tz: calc(var(--depth-step) * -9);
+}
+.item:nth-last-child(11) {
+  --base-tz: calc(var(--depth-step) * -10);
+}
+.item:nth-last-child(12) {
+  --base-tz: calc(var(--depth-step) * -11);
+}
 
 @media (prefers-reduced-motion: reduce) {
+  .stack,
   .item {
     transition: none;
   }
@@ -113,8 +128,7 @@
 
 .coverImage {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
   border-radius: var(--radius-lg);
   box-shadow: 0 20px 60px oklch(10% 0.01 265 / 0.5);
 }

@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-import { BOOK_PAGES } from '@/shared/content/book'
+import { BOOK_PAGES, CV_PDF_HREF } from '@/shared/content/book'
 import { UI_COPY } from '@/shared/content/ui-copy'
 
 import s from './BookApp.module.css'
 
-// Окно Book — листалка страниц-изображений, кнопки prev/next дизейблятся на границах (раздел 5)
+// Окно Resume (id book) — листалка страниц CV и рекомендательного письма, кнопки prev/next дизейблятся на границах (раздел 5)
 export const BookApp = () => {
   const [page, setPage] = useState(0)
   const image = BOOK_PAGES[page]
@@ -49,6 +49,9 @@ export const BookApp = () => {
           <ChevronRight aria-hidden="true" />
         </button>
       </div>
+      <a className={s.download} href={CV_PDF_HREF} download>
+        {copy.downloadLabel}
+      </a>
     </div>
   )
 }

@@ -17,22 +17,8 @@
 
 .item {
   width: 100%;
+  height: auto;
   object-fit: cover;
   display: block;
   border-radius: var(--radius-md);
 }
-
-.portrait {
-  aspect-ratio: 9 / 17.5;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.landscape {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center;
-}
-
-
-

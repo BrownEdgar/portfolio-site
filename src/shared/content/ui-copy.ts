@@ -15,15 +15,20 @@ export const UI_COPY = {
       experience: {
         periodLabel: 'Period',
       },
-      gallery: {
-        prevLabel: 'Previous image',
-        nextLabel: 'Next image',
+      media: {
+        tablistLabel: 'Media',
+        galleryTab: 'Gallery',
+        reelTab: 'Reel',
+        prevImageLabel: 'Previous image',
+        nextImageLabel: 'Next image',
+        prevVideoLabel: 'Previous video',
+        nextVideoLabel: 'Next video',
+        openCaseStudy: 'Open case study',
         counter: (current: number, total: number) => `${current} / ${total}`,
-      },
-      reel: {
-        heading: 'Showreel',
+        caption: (title: string, type: string) => `${title} · ${type}`,
       },
       book: {
+        downloadLabel: 'Download CV (PDF)',
         prevLabel: 'Previous page',
         nextLabel: 'Next page',
         counter: (current: number, total: number) => `Page ${current} of ${total}`,
@@ -47,6 +52,15 @@ export const UI_COPY = {
       },
     },
   },
+  seo: {
+    desktopTitle: (name: string, role: string) => `${name} — ${role}`,
+    workTitle: (name: string) => `Selected work | ${name}`,
+    workDescription:
+      'Case studies of web, mobile and AI products: e-commerce, healthcare, analytics and multi-agent systems.',
+    caseStudyTitle: (project: string, name: string) => `${project} — case study | ${name}`,
+    notFoundTitle: 'Page not found',
+    notFoundDescription: 'This page does not exist.',
+  },
   portfolio: {
     heading: 'Portfolio',
     backToDesktop: '↑ Desktop',
@@ -64,17 +78,7 @@ export const UI_COPY = {
       roleLabel: 'Role',
       teamLabel: 'Team',
       deliverablesLabel: 'Deliverables',
-    },
-    html: {
-      quote: {
-        text: 'Shipping the new flow felt like finally exhaling after months of holding our breath.',
-        author: 'Engineering lead, project partner',
-      },
-      stats: [
-        { label: 'Drop-off reduced', value: '-34%' },
-        { label: 'Time to complete', value: '1m 42s' },
-        { label: 'Satisfaction after launch', value: '+18 NPS' },
-      ],
+      websiteLabel: 'Website',
     },
   },
   cursor: {

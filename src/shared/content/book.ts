@@ -1,8 +1,18 @@
 import type { Media } from './types'
 
-export const BOOK_PAGES: Media[] = Array.from({ length: 6 }, (_, index) => ({
-  src: `/media/mock/book-page-${index + 1}.svg`,
-  alt: `Mock book page ${index + 1}`,
-  width: 800,
-  height: 1040,
-}))
+export const CV_PDF_HREF = '/docs/edgar-nikoghosyan-cv.pdf'
+
+export const BOOK_PAGES: Media[] = [
+  {
+    src: '/media/resume/cv-1.webp',
+    alt: 'Edgar Nikoghosyan CV, page 1: contact, skills, education and recent experience',
+    width: 1158,
+    height: 1638,
+  },
+  {
+    src: '/media/resume/cv-2.webp',
+    alt: 'Edgar Nikoghosyan CV, page 2: earlier experience and languages',
+    width: 1158,
+    height: 1638,
+  },
+]

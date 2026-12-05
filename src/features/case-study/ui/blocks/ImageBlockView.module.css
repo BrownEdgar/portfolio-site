@@ -1,9 +1,14 @@
 .image {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 1100px;
   margin-inline: auto;
   border-radius: var(--radius-md);
   object-fit: cover;
 }
 
+
+.bordered {
+  box-shadow: var(--shadow-contrast-ring);
+}

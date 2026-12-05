@@ -3,6 +3,8 @@ export interface Media {
   alt: string
   width: number
   height: number
+  // Контрастная рамка для тёмных скриншотов
+  bordered?: boolean
 }
 
 interface BlockBase<Type extends string> {
@@ -16,6 +18,7 @@ export interface IntroBlock extends BlockBase<'intro'> {
   role: string
   team: string[]
   deliverables: string[]
+  link?: { label: string; href: string }
 }
 
 export interface HeadingBlock extends BlockBase<'heading'> {
@@ -43,6 +46,9 @@ export interface VideoMedia {
   src?: string
   poster: string
   alt: string
+  // Размеры файла: если заданы, рамка плеера повторяет его пропорции, а не 16:9
+  width?: number
+  height?: number
 }
 
 export interface VideoBlock extends BlockBase<'video'>, VideoMedia {}
@@ -51,6 +57,21 @@ export interface VideoFullBlock extends BlockBase<'video-full'>, VideoMedia {}
 
 export interface VideoPairBlock extends BlockBase<'video-pair'> {
   items: [VideoMedia, VideoMedia]
+}
+
+export interface MediaGridImageItem extends Media {
+  kind: 'image'
+}
+
+export interface MediaGridVideoItem extends VideoMedia {
+  kind: 'video'
+}
+
+// Вертикальные картинки и видео (мобильные экраны) в одном ряду
+export interface MediaGridBlock extends BlockBase<'media-grid'> {
+  items: (MediaGridImageItem | MediaGridVideoItem)[]
+  // Пропорции рамки [ширина, высота]; по умолчанию 3:5. Подбираются под реальные скриншоты, чтобы не резать низ
+  ratio?: [number, number]
 }
 
 export interface ScrollVideoBlock extends BlockBase<'scroll-video'> {
@@ -79,6 +100,7 @@ export type Block =
   | VideoBlock
   | VideoFullBlock
   | VideoPairBlock
+  | MediaGridBlock
   | ScrollVideoBlock
   | HtmlBlock
   | SpacerBlock

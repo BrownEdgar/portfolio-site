@@ -65,3 +65,15 @@
   min-width: 96px;
   text-align: center;
 }
+
+.download {
+  align-self: center;
+  color: var(--color-desktop-text-muted);
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.download:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}

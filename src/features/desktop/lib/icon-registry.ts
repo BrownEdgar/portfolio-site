@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { Award, BookOpen, Briefcase, Film, Image, LayoutGrid, Mail, User } from 'lucide-react'
+import { Award, BookOpen, Briefcase, Image, LayoutGrid, Mail, User } from 'lucide-react'
 
 interface IconProps {
   className?: string
@@ -12,7 +12,6 @@ export const DOCK_ICONS: Record<string, ComponentType<IconProps>> = {
   Award,
   Briefcase,
   Image,
-  Film,
   BookOpen,
   Mail,
   LayoutGrid,

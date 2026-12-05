@@ -2,7 +2,7 @@ import { ROUTES } from '@/shared/config/routes'
 
 // icon — имя компонента из lucide-react, резолвится в реестр иконок дока в features/desktop
 export type AppId =
-  'about' | 'experience' | 'gallery' | 'reel' | 'book' | 'contact' | 'portfolio'
+  'about' | 'experience' | 'media' | 'book' | 'contact' | 'portfolio'
 
 export interface AppDefinition {
   id: AppId
@@ -27,22 +27,13 @@ export const APPS: AppDefinition[] = [
     iconSrc: '/icons/apps/about.png',
   },
   {
-    id: 'gallery',
-    label: 'Gallery',
+    id: 'media',
+    label: 'Media',
     icon: 'Image',
     accent: '#8b5cf6',
     iconSrc: '/icons/apps/gallery.png',
-    width: 480,
-    height: 420,
-  },
-  {
-    id: 'reel',
-    label: 'Reel',
-    icon: 'Film',
-    accent: '#ec4899',
-    iconSrc: '/icons/apps/reel.png',
-    width: 480,
-    height: 340,
+    width: 560,
+    height: 560,
   },
   {
     id: 'experience',
@@ -55,12 +46,12 @@ export const APPS: AppDefinition[] = [
   },
   {
     id: 'book',
-    label: 'Book',
+    label: 'Resume',
     icon: 'BookOpen',
     accent: '#0d9488',
     iconSrc: '/icons/apps/book.png',
-    width: 420,
-    height: 480,
+    width: 520,
+    height: 700,
   },
   {
     id: 'portfolio',

@@ -1,0 +1,137 @@
+import type { Project } from '../types'
+
+export const ashleyhome: Project = {
+  slug: 'ashleyhome',
+  title: 'Ashley Home',
+  subtitle: 'A furniture and home goods store with offers, filters and a cart',
+  company: 'Armenian Bold Mind (ABM)',
+  type: 'E-commerce Platform',
+  year: 2022,
+  order: 8,
+  accent: '#e07b2e',
+  cover: {
+    src: '/media/ashley_home/ashley-cover.webp',
+    alt: 'Ashley Home store home page with a sale banner and the offer of the day',
+    width: 1440,
+    height: 900,
+  },
+  blocks: [
+    {
+      type: 'hero',
+      src: '/media/ashley_home/ashley-cover.webp',
+      alt: 'Ashley Home store home page with a sale banner and the offer of the day',
+      width: 1440,
+      height: 900,
+    },
+    {
+      type: 'intro',
+      summary:
+        'Ashley Home is an online store for furniture and home goods. Visitors browse by room and category, see discounts and new arrivals at a glance, save favorites and build an order in a cart without leaving the page.',
+      role: 'Frontend Developer',
+      team: ['Frontend Engineering', 'Backend Engineering', 'Design'],
+      deliverables: [
+        'Web storefront',
+        'Catalog with filters and sorting',
+        'Offer of the day and promo pages',
+        'Cart and wishlist',
+        'Mobile layout',
+      ],
+      link: { label: 'ashleyhome.am', href: 'https://ashleyhome.am/en' },
+    },
+    { type: 'heading', level: 1, text: 'Context' },
+    {
+      type: 'text',
+      text: 'Furniture is a considered purchase: large items, long lists of near-identical variants and prices that change with every promotion. The store has to make discounts obvious without turning the catalog into noise.\n\nThe storefront is organized by room and category, keeps search and the cart in a fixed header, and shows the same signals on every product: price, discount, new-arrival mark and favorites button.',
+    },
+    {
+      type: 'video',
+      src: '/media/ashley_home/ashley-walkthrough.webm',
+      poster: '/media/ashley_home/poster-walkthrough.webp',
+      alt: 'Walkthrough of the Ashley Home storefront: home page, catalog, cart and content pages',
+      width: 1440,
+      height: 814,
+    },
+    { type: 'heading', level: 2, text: 'Home page with current offers' },
+    {
+      type: 'text',
+      text: 'The first screen is built around current promotions: a large sale banner, an offer of the day with a countdown and a product set, and a strip with delivery, gift design consultation and warehousing. Room navigation (living room, dining room, bedroom, mattresses) sits right below the search.',
+    },
+    { type: 'heading', level: 2, text: 'Sorting, filters and sale badges' },
+    {
+      type: 'text',
+      text: 'Category pages combine a section list, sorting and collapsible filters (availability, price, category) with a three-column product grid. Each card shows a discount or new-arrival badge, the old and new price, a favorites button, a quick view link and an add-to-cart icon.',
+    },
+    {
+      type: 'image-full',
+      variant: 'capped',
+      src: '/media/ashley_home/ashley-listing.webp',
+      alt: 'Nightstands listing with sections, sorting, filters and product cards with discount badges',
+      width: 1920,
+      height: 1079,
+    },
+    { type: 'heading', level: 2, text: 'A cart that opens in place' },
+    {
+      type: 'text',
+      text: 'Adding a product opens the cart as a side panel over the catalog. The customer changes quantity, removes items, switches to the wishlist tab and sees the subtotal, then checks out or opens the full cart. The catalog stays on screen.',
+    },
+    {
+      type: 'image-full',
+      variant: 'capped',
+      src: '/media/ashley_home/ashley-cart.webp',
+      alt: 'Cart side panel over the chest of drawers listing with one item and a subtotal',
+      width: 1920,
+      height: 1074,
+    },
+    { type: 'heading', level: 2, text: 'Gift categories with thumbnails' },
+    {
+      type: 'text',
+      text: 'Smaller home goods have a lighter entry point: round thumbnails for statuettes, clocks, candles, mirrors and tableware. Gift shopping works by browsing rather than searching.',
+    },
+    {
+      type: 'image-full',
+      variant: 'capped',
+      src: '/media/ashley_home/ashley-gifts.webp',
+      alt: 'Gifts page with round category thumbnails for statuettes, clocks, candles and mirrors',
+      width: 1920,
+      height: 1087,
+    },
+    { type: 'heading', level: 2, text: 'Blog in the main navigation' },
+    {
+      type: 'text',
+      text: 'The blog sits in the main navigation next to the account and cart. Articles such as a comparison of custom and ready-made furniture help a buyer decide before opening the catalog.',
+    },
+    {
+      type: 'image-full',
+      variant: 'capped',
+      src: '/media/ashley_home/ashley-blog.webp',
+      alt: 'Blog article about custom versus ready-made furniture with a living room cover image',
+      width: 1920,
+      height: 1085,
+    },
+    { type: 'heading', level: 2, text: 'Mobile layout' },
+    {
+      type: 'text',
+      text: 'On mobile the header collapses into a menu button with account, cart and favorites icons, search takes the full width, and the catalog becomes a single column with a Filter and sort button instead of the side panel.',
+    },
+    {
+      type: 'media-grid',
+      items: [
+        {
+          kind: 'image',
+          src: '/media/ashley_home/ashley-mobile-home.webp',
+          alt: 'Mobile home page with a sale banner and the offer of the day',
+          width: 660,
+          height: 1104,
+        },
+        {
+          kind: 'image',
+          src: '/media/ashley_home/ashley-mobile-listing.webp',
+          alt: 'Mobile promotion page with a Filter and sort button and a product card',
+          width: 660,
+          height: 1115,
+        },
+      ],
+    },
+    { type: 'spacer', size: 'lg' },
+  ],
+}

@@ -1,4 +1,5 @@
 import type { ImageBlock } from '@/shared/content/types'
+import { cx } from '@/shared/lib/cx'
 
 import s from './ImageBlockView.module.css'
 
@@ -8,7 +9,7 @@ interface ImageBlockViewProps {
 
 export const ImageBlockView = ({ block }: ImageBlockViewProps) => (
   <img
-    className={s.image}
+    className={cx(s.image, { [s.bordered]: block.bordered })}
     src={block.src}
     alt={block.alt}
     width={block.width}

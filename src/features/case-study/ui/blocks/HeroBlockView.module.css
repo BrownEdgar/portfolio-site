@@ -1,7 +1,10 @@
 .hero {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
   border-radius: var(--radius-lg);
   box-shadow: 0 30px 80px oklch(10% 0.01 265 / 0.5);
+}
+
+.bordered {
+  box-shadow: var(--shadow-contrast-ring);
 }

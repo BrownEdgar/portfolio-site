@@ -15,7 +15,7 @@ const VARIANT_CLASS_NAME: Record<ImageFullBlock['variant'], string> = {
 
 export const ImageFullBlockView = ({ block }: ImageFullBlockViewProps) => (
   <img
-    className={cx(s.image, VARIANT_CLASS_NAME[block.variant])}
+    className={cx(s.image, VARIANT_CLASS_NAME[block.variant], { [s.bordered]: block.bordered })}
     src={block.src}
     alt={block.alt}
     width={block.width}

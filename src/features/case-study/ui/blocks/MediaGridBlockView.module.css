@@ -1,0 +1,51 @@
+.grid {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  align-items: flex-start;
+}
+
+/* Градиентная граница 1px: тёмные скриншоты иначе сливаются с фоном страницы */
+.frame {
+  padding: 1px;
+  border-radius: calc(var(--radius-md) + 1px);
+  background: linear-gradient(
+    160deg,
+    oklch(100% 0 0 / 0.5),
+    oklch(100% 0 0 / 0.2) 45%,
+    oklch(70% 0.15 40 / 0.55)
+  );
+  box-shadow:
+    0 24px 60px oklch(0% 0 0 / 0.5),
+    0 0 40px oklch(70% 0.15 40 / 0.08);
+  /* Ширина как у колонки из трёх: два элемента остаются того же размера и встают по центру */
+  flex: 0 1 calc((100% - 2 * var(--space-6)) / 3);
+  min-width: 0;
+}
+
+/* Те же пропорции 3:5, что у портретного VideoPlayer, чтобы картинки и видео в ряду были одной высоты */
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--media-ratio, 3 / 5);
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-md);
+}
+
+/* брейкпоинт синхронизирован с BREAKPOINT_MOBILE в constants.ts */
+@media (max-width: 768px) {
+  .grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .frame {
+    flex-basis: auto;
+  }
+}

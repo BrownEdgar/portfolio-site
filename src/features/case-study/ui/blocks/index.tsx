@@ -11,6 +11,7 @@ import { ImageBlockView } from './ImageBlockView'
 import { ImageFullBlockView } from './ImageFullBlockView'
 import { ImageGridBlockView } from './ImageGridBlockView'
 import { IntroBlockView } from './IntroBlockView'
+import { MediaGridBlockView } from './MediaGridBlockView'
 import { ScrollVideoBlockView } from './ScrollVideoBlockView'
 import { SpacerBlockView } from './SpacerBlockView'
 import { TextBlockView } from './TextBlockView'
@@ -33,6 +34,7 @@ const blockRenderers: BlockRendererMap = {
   video: (block) => <VideoBlockView block={block} />,
   'video-full': (block) => <VideoFullBlockView block={block} />,
   'video-pair': (block) => <VideoPairBlockView block={block} />,
+  'media-grid': (block) => <MediaGridBlockView block={block} />,
   'scroll-video': (block) => <ScrollVideoBlockView block={block} />,
   html: (block) => <HtmlBlockView block={block} />,
   spacer: (block) => <SpacerBlockView block={block} />,

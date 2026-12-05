@@ -79,3 +79,17 @@
     transition-delay: 0s;
   }
 }
+
+.link {
+  align-self: flex-start;
+  font-size: 18px;
+  color: var(--edge-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}

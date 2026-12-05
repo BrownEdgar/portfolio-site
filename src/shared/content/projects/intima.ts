@@ -18,15 +18,15 @@ export const intima: Project = {
   blocks: [
     {
       type: 'hero',
-      src: '/media/intima/hero-intima.webp',
-      alt: 'Intima digital platform hero presentation',
+      src: '/media/intima/intima-cover.webp',
+      alt: 'Intima digital platform cover',
       width: 1440,
       height: 900,
     },
     {
       type: 'intro',
       summary:
-        'Intima is a specialized digital clinic and knowledge platform engineered to eliminate stigma, anxiety, and friction in accessing sexology and relational wellness care.',
+        'Intima is a digital clinic and knowledge platform for sexology and relationship care. I led the product design to make asking for help easy and comfortable, without stigma or anxiety.',
       role: 'Lead Product Designer',
       team: ['Product Strategy', 'UI/UX Design', 'Medical Advisory Board', 'Frontend Engineering'],
       deliverables: [
@@ -37,10 +37,10 @@ export const intima: Project = {
         'Design System & Tokens',
       ],
     },
-    { type: 'heading', level: 1, text: 'Context & The Stigma Gap' },
+    { type: 'heading', level: 1, text: 'Context' },
     {
       type: 'text',
-      text: 'Traditional healthcare models treat sexology with either clinical coldness or awkward taboos. Users struggling with intimate wellness—desire discrepancies, performance anxiety, relationship crises, or somatic tension—often postpone seeking help for years.\n\nOur challenge was to craft a digital sanctuary: a medically credible, stigma-free platform where radical privacy is built into the architecture from day one (anonymous sessions, zero mandatory real-name exposure, and discreet notifications).',
+      text: 'Healthcare often treats sexology either with clinical coldness or with awkward taboos. People dealing with desire mismatch, performance anxiety, relationship crises or physical tension often wait years before asking for help.\n\nThe task was a private, medically credible platform without stigma. Privacy is part of the product from the start: anonymous sessions, no mandatory real name and discreet notifications.',
     },
     {
       type: 'video-full',
@@ -48,10 +48,10 @@ export const intima: Project = {
       poster: '/media/intima/poster-walkthrough-home.webp',
       alt: 'Full walkthrough of the Intima home experience and core value proposition',
     },
-    { type: 'heading', level: 2, text: 'Editorial Knowledge as the Front Door' },
+    { type: 'heading', level: 2, text: 'Knowledge hub as the entry point' },
     {
       type: 'text',
-      text: 'Most patients do not jump immediately into booking a session; they begin with anxious late-night questions. We positioned the Editorial Knowledge Hub as the natural front door to the platform.\n\nEvery guide is authored by certified sexologists and organized into intuitive thematic pills—from "Myths and Facts" to "Desire & Libido", "Couples Therapy", and "Recovery". The warm, non-judgmental typography and pill-shaped category chips foster curiosity and psychological safety.',
+      text: 'Most patients do not book a session right away. They start with anxious late-night questions, so the knowledge hub is the first thing they see.\n\nEvery guide is written by certified sexologists and grouped by topic: "Myths and Facts", "Desire & Libido", "Couples Therapy", "Recovery". Warm, non-judgmental typography and pill-shaped category chips make the content easy to approach.',
     },
     {
       type: 'image-full',
@@ -67,10 +67,10 @@ export const intima: Project = {
       poster: '/media/intima/poster-walkthrough-blog.webp',
       alt: 'Interactive topic navigation and article browsing in the Intima blog',
     },
-    { type: 'heading', level: 2, text: 'Discovery & Matching Architecture' },
+    { type: 'heading', level: 2, text: 'Finding a specialist' },
     {
       type: 'text',
-      text: 'Finding the right mental health professional is notoriously intimidating. We developed a multi-layered discovery experience: users can filter by therapeutic modalities, gender, language, and specific concerns, or take a guided matching questionnaire.',
+      text: 'Choosing a therapist is intimidating. Users can filter specialists by therapy method, gender, language and specific concern, or answer a short questionnaire that suggests a match.',
     },
     {
       type: 'image-full',
@@ -86,10 +86,10 @@ export const intima: Project = {
       poster: '/media/intima/poster-walkthrough-catalog.webp',
       alt: 'Browsing and filtering verified practitioners in the catalog',
     },
-    { type: 'heading', level: 2, text: 'The Trust Architecture: Verified Practitioner Profiles' },
+    { type: 'heading', level: 2, text: 'Verified specialist profiles' },
     {
       type: 'text',
-      text: 'In sensitive health services, transparency builds comfort. Each practitioner profile highlights verified credentials, years in clinical practice, supervisory board confirmations, and authentic client feedback.\n\nPatients can choose between video, audio-only, or structured chat formats, ensuring they maintain control over their comfort level and anonymity.',
+      text: 'In sensitive health services, openness builds trust. Each profile shows verified credentials, years of clinical practice, confirmation from a supervisory board and real client reviews.\n\nPatients choose between video, audio-only or structured chat, so they control how comfortable and anonymous the session is.',
     },
     {
       type: 'scroll-video',
@@ -104,37 +104,34 @@ export const intima: Project = {
       width: 1440,
       height: 900,
     },
-    { type: 'heading', level: 2, text: 'Mobile-First Patient Journey & Clinical Tools' },
+    { type: 'heading', level: 2, text: 'Mobile experience' },
     {
       type: 'text',
-      text: 'To support users seeking discreet advice on mobile devices, every touchpoint was engineered for thumb-friendly clarity—from AI triage and diagnostic self-reflection to the Sexology A-Z glossary and anonymous client feedback.',
+      text: 'Many users look for discreet advice on a phone, so every screen is designed for one-handed use: AI triage, diagnostic self-reflection, the Sexology A-Z glossary and anonymous client feedback.',
     },
     {
-      type: 'image-grid',
+      type: 'media-grid',
       items: [
         {
-          src: '/media/intima/intima-mobile-tests.webp',
+          kind: 'video',
+          src: '/media/intima/intima-mobile-tests.webm',
+          poster: '/media/intima/intima-mobile-tests.webp',
           alt: 'Interactive relationship and psychological assessment tests',
-          width: 422,
-          height: 780,
         },
         {
-          src: '/media/intima/intima-mobile-glossary.webp',
+          kind: 'video',
+          src: '/media/intima/intima-mobile-glossary.webm',
+          poster: '/media/intima/intima-mobile-glossary.webp',
           alt: 'Sexology A-Z glossary and clinical directory',
-          width: 425,
-          height: 777,
         },
         {
-          src: '/media/intima/intima-mobile-reviews.webp',
+          kind: 'video',
+          src: '/media/intima/intima-mobile-reviews.webm',
+          poster: '/media/intima/intima-mobile-reviews.webp',
           alt: 'Anonymous client reviews and aggregated rating distribution',
-          width: 427,
-          height: 698,
         },
       ],
     },
-    { type: 'heading', level: 2, text: 'Results & Impact' },
-    { type: 'html', component: 'stat-grid' },
-    { type: 'html', component: 'team-quote' },
     { type: 'spacer', size: 'lg' },
   ],
 }

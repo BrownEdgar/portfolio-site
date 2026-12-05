@@ -6,15 +6,13 @@ import { AboutApp } from '../ui/apps/AboutApp'
 import { BookApp } from '../ui/apps/BookApp'
 import { ContactApp } from '../ui/apps/ContactApp'
 import { ExperienceApp } from '../ui/apps/ExperienceApp'
-import { GalleryApp } from '../ui/apps/GalleryApp'
-import { ReelApp } from '../ui/apps/ReelApp'
+import { MediaApp } from '../ui/apps/MediaApp'
 
 // Реестр содержимого окон: ключ — app.id из content/apps.ts. У 'portfolio' окна нет — это обычная ссылка на /work
 export const APP_VIEWS: Partial<Record<AppId, ComponentType>> = {
   about: AboutApp,
   experience: ExperienceApp,
-  gallery: GalleryApp,
-  reel: ReelApp,
+  media: MediaApp,
   book: BookApp,
   contact: ContactApp,
 }

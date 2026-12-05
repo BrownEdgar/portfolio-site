@@ -13,7 +13,7 @@ import { resetEdgeLight, updateEdgeLight } from '@/shared/lib/edge-light'
 import { useTransitionStore } from '@/shared/lib/transition.store'
 import { EdgeLight } from '@/shared/ui/EdgeLight'
 
-import { MOBILE_ACTIVE_COVER_ROOT_MARGIN } from '../constants'
+import { MOBILE_ACTIVE_COVER_ROOT_MARGIN, STACK_SCROLL_TOP_RESERVE_RATIO } from '../constants'
 import s from './CoverStack.module.css'
 
 const MOBILE_QUERY = `(max-width: ${BREAKPOINT_MOBILE}px)`
@@ -29,6 +29,7 @@ export const CoverStack = ({ onHoverProject }: CoverStackProps) => {
   const openSlug = extractCaseStudySlug(useLocation().pathname)
   const isMobile = useMediaQuery(MOBILE_QUERY)
 
+  const stackRef = useRef<HTMLUListElement>(null)
   const itemsRef = useRef(new Map<string, HTMLLIElement>())
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
 
@@ -55,8 +56,40 @@ export const CoverStack = ({ onHoverProject }: CoverStackProps) => {
     return () => observer.disconnect()
   }, [isMobile, onHoverProject])
 
+  // Стопка выше окна: колесо сдвигает её вниз и открывает верхние обложки. Пишем прямо в DOM, без state
+  useEffect(() => {
+    const stack = stackRef.current
+    if (!stack || isMobile || openSlug !== null) return
+
+    let offset = 0
+    const applyOffset = (next: number) => {
+      const maxOffset = Math.max(
+        0,
+        stack.offsetHeight - window.innerHeight * (1 - STACK_SCROLL_TOP_RESERVE_RATIO),
+      )
+      offset = Math.min(maxOffset, Math.max(0, next))
+      stack.style.setProperty('--scroll-y', `${offset}px`)
+    }
+
+    // Скролл вверх (deltaY < 0) — к верхним обложкам, как у обычной страницы
+    const handleWheel = (event: WheelEvent) => applyOffset(offset - event.deltaY)
+    // Фокус с клавиатуры на обложке за краем экрана: иначе она останется невидимой
+    const handleFocusIn = (event: FocusEvent) => {
+      const target = event.target as HTMLElement
+      const rect = target.getBoundingClientRect()
+      if (rect.top < 0) applyOffset(offset - rect.top)
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: true })
+    stack.addEventListener('focusin', handleFocusIn)
+    return () => {
+      window.removeEventListener('wheel', handleWheel)
+      stack.removeEventListener('focusin', handleFocusIn)
+    }
+  }, [isMobile, openSlug])
+
   return (
-    <ul className={s.stack}>
+    <ul ref={stackRef} className={s.stack}>
       {PROJECTS.map((project) => (
         <li
           key={project.slug}
