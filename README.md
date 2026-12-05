@@ -64,8 +64,8 @@ actual file lives in `public/media/`. `public/media/mock/` holds only the backgr
 4. Register the project in `src/shared/content/projects/index.ts` (import it, add it to the
    array — it's sorted by `order` automatically).
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare Workers (static assets)
 
-Build command: `npm run build`. Output directory: `dist`. `public/_redirects`
-(`/* /index.html 200`) ships with the build so client-side routes resolve on a direct visit or a
-page refresh.
+Build command: `npm run build`. Deploy command: `npx wrangler deploy`. `wrangler.jsonc` serves
+`dist` and sets `not_found_handling: single-page-application`, so client-side routes resolve on a
+direct visit or a page refresh. Headers live in `public/_headers`.
