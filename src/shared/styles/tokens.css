@@ -13,6 +13,12 @@
   --color-portfolio-text: oklch(97% 0.01 95);
   --color-portfolio-text-muted: oklch(68% 0.02 265);
 
+  /* Обои рабочего стола: контур имени и градиент бегущей линии и заливки */
+  --color-name-outline: oklch(74% 0.014 95);
+  --color-gradient-start: oklch(66% 0.17 35);
+  --color-gradient-middle: oklch(58% 0.2 300);
+  --color-gradient-end: oklch(60% 0.16 255);
+
   --color-border: oklch(90% 0.01 95 / 0.4);
   --color-overlay: oklch(10% 0.01 265 / 0.65);
   /* Светлота подобрана так, чтобы контраст к --color-desktop-surface/--color-desktop-bg был ≥ 3:1 (WCAG 1.4.11) */
@@ -37,6 +43,9 @@
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
+
+  /* Высота нижней панели Portfolio: от неё отсчитывают нижний край скроллеры обеих раскладок */
+  --bottom-bar-height: 38px;
 
   /* Радиусы */
   --radius-sm: 8px;

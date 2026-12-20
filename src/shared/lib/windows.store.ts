@@ -5,12 +5,13 @@ import { APPS } from '@/shared/content/apps'
 import type { AppId } from '@/shared/content/apps'
 
 import {
-  WINDOW_CASCADE_BASE,
-  WINDOW_CASCADE_STEP,
   WINDOW_DEFAULT_HEIGHT,
   WINDOW_DEFAULT_WIDTH,
   WINDOWS_STORAGE_KEY,
 } from '@/shared/config/constants'
+
+import { findFreePosition, getTotalOverlap } from './window-placement'
+import type { WindowRect } from './window-placement'
 
 export interface WindowState {
   open: boolean
@@ -34,20 +35,21 @@ interface WindowsStoreState {
   moveWindow: (id: AppId, x: number, y: number) => void
 }
 
-// Каскадное смещение новых окон по числу уже открытых — чтобы не открывались друг на друге (раздел 5)
-const createDefaultWindow = (id: AppId, openCount: number, z: number): WindowState => {
+const getDefaultSize = (id: AppId): Pick<WindowRect, 'w' | 'h'> => {
   const app = APPS.find((candidate) => candidate.id === id)
-  return {
-    open: true,
-    minimized: false,
-    shaded: false,
-    x: WINDOW_CASCADE_BASE + openCount * WINDOW_CASCADE_STEP,
-    y: WINDOW_CASCADE_BASE + openCount * WINDOW_CASCADE_STEP,
-    w: app?.width ?? WINDOW_DEFAULT_WIDTH,
-    h: app?.height ?? WINDOW_DEFAULT_HEIGHT,
-    z,
-  }
+  return { w: app?.width ?? WINDOW_DEFAULT_WIDTH, h: app?.height ?? WINDOW_DEFAULT_HEIGHT }
 }
+
+// Рамки окон, которые сейчас видны на экране: закрытые и свёрнутые места не занимают
+const getVisibleRects = (
+  windows: Partial<Record<AppId, WindowState>>,
+  exceptId: AppId,
+): WindowRect[] =>
+  Object.entries(windows).flatMap(([windowId, windowState]) =>
+    windowState && windowId !== exceptId && windowState.open && !windowState.minimized
+      ? [windowState]
+      : [],
+  )
 
 // Состояние окон рабочего стола: открыто/свёрнуто/свёрнуто-к-заголовку, позиция, размер, z-индекс —
 // сохраняется в localStorage через zustand/persist (раздел 5). На мобильных позиция не применяется,
@@ -58,23 +60,44 @@ export const useWindowsStore = create<WindowsStoreState>()(
       windows: {},
       zCounter: 0,
 
+      // Новое окно ложится на свободное место. Закрытое окно возвращается туда, где его оставил
+      // пользователь, если место не занято, иначе тоже ищет свободное. Видимое окно не двигаем
       openWindow: (id) =>
         set((state) => {
           const nextZ = state.zCounter + 1
           const existing = state.windows[id]
-          if (existing) {
+          if (existing?.open) {
             return {
               zCounter: nextZ,
               windows: {
                 ...state.windows,
-                [id]: { ...existing, open: true, minimized: false, z: nextZ },
+                [id]: { ...existing, minimized: false, z: nextZ },
               },
             }
           }
-          const openCount = Object.values(state.windows).filter((window) => window?.open).length
+
+          const size = existing ? { w: existing.w, h: existing.h } : getDefaultSize(id)
+          const occupied = getVisibleRects(state.windows, id)
+          const viewport = { width: window.innerWidth, height: window.innerHeight }
+          const keepsOldSpot = existing && getTotalOverlap({ ...existing }, occupied) === 0
+          const position = keepsOldSpot
+            ? { x: existing.x, y: existing.y }
+            : findFreePosition(size, occupied, viewport)
+
           return {
             zCounter: nextZ,
-            windows: { ...state.windows, [id]: createDefaultWindow(id, openCount, nextZ) },
+            windows: {
+              ...state.windows,
+              [id]: {
+                shaded: false,
+                ...existing,
+                ...size,
+                ...position,
+                open: true,
+                minimized: false,
+                z: nextZ,
+              },
+            },
           }
         }),
 

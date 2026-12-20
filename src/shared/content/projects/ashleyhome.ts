@@ -5,7 +5,7 @@ export const ashleyhome: Project = {
   title: 'Ashley Home',
   subtitle: 'A furniture and home goods store with offers, filters and a cart',
   company: 'Armenian Bold Mind (ABM)',
-  type: 'E-commerce Platform',
+  type: 'E-commerce platform',
   year: 2022,
   order: 8,
   accent: '#e07b2e',

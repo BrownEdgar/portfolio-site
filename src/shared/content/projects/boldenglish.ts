@@ -26,7 +26,7 @@ export const boldenglish: Project = {
     {
       type: 'intro',
       summary:
-        'Bold English is my own product: a platform for learning English that starts from the learner’s native languages, Armenian and Russian. A level test, a daily plan, vocabulary, reading, listening, video dictation, speaking, grammar and writing sit in one place, and every word, phrase and mistake is explained in a language the learner actually understands. I designed, built and am launching it on my own. Public release is planned for 2027.',
+        'Bold English is my own product: a platform for learning English that starts from the learner’s native languages, Armenian and Russian. A level test, a daily plan, vocabulary, reading, listening, video dictation, speaking, grammar and writing sit in one place, and every word, phrase and mistake is explained in a language the learner actually understands. I designed, built and am launching it on my own.',
       role: 'Founder, Designer & Full-stack Developer',
       team: [
         'Product & Design',
@@ -119,7 +119,7 @@ export const boldenglish: Project = {
     { type: 'heading', level: 2, text: 'Sign-up and level test' },
     {
       type: 'text',
-      text: 'Registration is a single screen that promises one thing: a plan in seven minutes. The left column lists the steps with their time (account, adaptive A1\u2013C2 test, goal and daily time, first lesson) and what the free plan includes. The form on the right asks only for a name, a login, an email and a password, with Google as a one-tap alternative.',
+      text: 'Registration is a single screen that promises one thing: a plan in seven minutes. The left column lists the steps with their time (account, adaptive A1–C2 test, goal and daily time, first lesson) and what the free plan includes. The form on the right asks only for a name, a login, an email and a password, with Google as a one-tap alternative.',
     },
     {
       type: 'image-full',
@@ -188,7 +188,7 @@ export const boldenglish: Project = {
     { type: 'heading', level: 2, text: 'Status' },
     {
       type: 'text',
-      text: 'Bold English is built and working end to end, with real content and a real admin behind it. It is not public yet: the launch is planned for 2027. The interface is in English for now, with Russian and Armenian switches already in place and in progress. Until launch I am growing the library and the Armenian translations, and collecting an early-access waitlist for the Pro plan, which will add personal mistake tracking, drills and the full library.',
+      text: 'Bold English is built and working end to end, with real content and a real admin behind it. It is not public yet: the launch is planned for 2027. The interface is in English for now, the Russian and Armenian language switches are already in the app, and the translations are in progress. Until launch I am growing the library and the Armenian translations, and collecting an early-access waitlist for the Pro plan, which will add personal mistake tracking, drills and the full library.',
     },
     { type: 'spacer', size: 'lg' },
   ],

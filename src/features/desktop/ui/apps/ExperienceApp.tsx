@@ -1,5 +1,6 @@
 import { EXPERIENCE } from '@/shared/content/experience'
 import { UI_COPY } from '@/shared/content/ui-copy'
+import u from '@/shared/styles/utilities.module.css'
 
 import s from './ExperienceApp.module.css'
 
@@ -11,7 +12,7 @@ export const ExperienceApp = () => (
         <div className={s.head}>
           <h3 className={s.company}>{entry.company}</h3>
           <span className={s.period}>
-            <span className={s.visuallyHidden}>
+            <span className={u.visuallyHidden}>
               {UI_COPY.desktop.apps.experience.periodLabel}:{' '}
             </span>
             {entry.period}

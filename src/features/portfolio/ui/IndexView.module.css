@@ -1,0 +1,176 @@
+.scroller {
+  --row-height: 120px;
+
+  position: absolute;
+  inset: 0 0 var(--bottom-bar-height) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-portfolio-text-muted) transparent;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  column-gap: var(--space-7);
+  padding-inline: 60px var(--space-8);
+}
+
+/* Отступы сверху и снизу ставят первую и последнюю строки ровно в центр скроллера */
+.list {
+  padding-block: calc((100dvh - var(--bottom-bar-height) - var(--row-height)) / 2);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: var(--row-height);
+  color: var(--color-portfolio-text);
+  opacity: 0.28;
+  scroll-snap-align: center;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.rowActive {
+  opacity: 1;
+  transform: translateX(var(--space-5));
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
+}
+
+.number {
+  width: 2ch;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-portfolio-text-muted);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.rowActive .number {
+  color: var(--accent);
+}
+
+.name {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(36px, 5.2vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: 15px;
+  color: var(--color-portfolio-text-muted);
+}
+
+/* Открытие кейса: список гаснет, возвращается мгновенно (раздел 4.9) */
+.scatter {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-scatter) var(--ease-standard);
+}
+
+.preview {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  height: calc(100dvh - var(--bottom-bar-height));
+}
+
+/* Все панели лежат в одной ячейке: активная проявляется, остальные уходят вниз — без пересчёта layout */
+.pane {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px oklch(10% 0.01 265 / 0.5);
+  opacity: 0;
+  transform: translateY(var(--space-5)) scale(0.96);
+  transition:
+    opacity var(--duration-crossfade) var(--ease-standard),
+    transform var(--duration-crossfade) var(--ease-standard);
+}
+
+.paneActive {
+  opacity: 1;
+  transform: none;
+}
+
+/* Обложка открытого кейса скрыта без анимации — её роль на время перехода играет клон */
+.hidden {
+  visibility: hidden;
+}
+
+/* cover: постеры разных пропорций вписываются в единую рамку 16:10 без искажений */
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover:not(.rowActive) {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .number,
+  .pane,
+  .scatter {
+    transition: none;
+  }
+
+  .rowActive {
+    transform: none;
+  }
+}
+
+/* брейкпоинт синхронизирован с BREAKPOINT_MOBILE в shared/config/constants.ts */
+@media (max-width: 768px) {
+  .layout {
+    display: block;
+    padding-inline: var(--space-5);
+  }
+
+  /* На мобильных обложка уходит фоном за список: рядом места для неё нет */
+  .preview {
+    position: fixed;
+    inset: 0 0 var(--bottom-bar-height) 0;
+    height: auto;
+    padding-inline: var(--space-5);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .pane {
+    max-width: 480px;
+  }
+
+  .paneActive {
+    opacity: 0.35;
+  }
+
+  .rowActive {
+    transform: none;
+  }
+}

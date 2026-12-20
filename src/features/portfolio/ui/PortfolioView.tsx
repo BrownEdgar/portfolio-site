@@ -1,22 +1,30 @@
-import { useState } from 'react'
+import type { ComponentType } from 'react'
 
 import { UI_COPY } from '@/shared/content/ui-copy'
-import type { Project } from '@/shared/content/types'
+import u from '@/shared/styles/utilities.module.css'
 
+import { useViewModeStore } from '../model/view-mode.store'
+import type { ViewMode } from '../model/view-mode.store'
 import { BottomBar } from './BottomBar'
-import { CoverStack } from './CoverStack'
-import { MetaBlock } from './MetaBlock'
+import { IndexView } from './IndexView'
 import s from './PortfolioView.module.css'
+import { TunnelView } from './TunnelView'
+import { ViewSwitcher } from './ViewSwitcher'
 
-// Вид Portfolio: тёмный фон со статичным градиентом + стопка обложек, meta-блок и нижняя панель
+const VIEWS: Record<ViewMode, ComponentType> = {
+  tunnel: TunnelView,
+  index: IndexView,
+}
+
+// Вид Portfolio: тёмный фон со статичным градиентом + выбранная раскладка обложек, переключатель и нижняя панель
 export const PortfolioView = () => {
-  const [activeProject, setActiveProject] = useState<Project | null>(null)
+  const View = VIEWS[useViewModeStore((state) => state.mode)]
 
   return (
     <main className={s.view}>
-      <h1 className={s.visuallyHidden}>{UI_COPY.portfolio.heading}</h1>
-      <MetaBlock project={activeProject} />
-      <CoverStack onHoverProject={setActiveProject} />
+      <h1 className={u.visuallyHidden}>{UI_COPY.portfolio.heading}</h1>
+      <View />
+      <ViewSwitcher />
       <BottomBar />
     </main>
   )

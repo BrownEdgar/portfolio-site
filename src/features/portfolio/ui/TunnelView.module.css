@@ -1,0 +1,295 @@
+.scroller {
+  position: absolute;
+  inset: 0 0 var(--bottom-bar-height) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-timeline: --tunnel block;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-portfolio-text-muted) transparent;
+}
+
+.stage {
+  padding: var(--space-8) var(--space-5);
+}
+
+.cards {
+  --card-width: min(640px, 80vw);
+
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+}
+
+.hint {
+  display: none;
+}
+
+.progress {
+  display: none;
+}
+
+/* Базовая раскладка — обычная вертикальная лента: её видят браузеры без scroll-driven animations
+   и те, у кого включено prefers-reduced-motion */
+.card {
+  position: relative;
+  width: var(--card-width);
+  aspect-ratio: 16 / 10;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px oklch(10% 0.01 265 / 0.5);
+  --edge-sensitivity: 20;
+}
+
+.cover:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+/* Обложка открытого кейса скрыта без анимации — её роль на время перехода играет клон */
+.hidden {
+  visibility: hidden;
+}
+
+/* cover: постеры разных пропорций вписываются в единую рамку 16:10 без искажений */
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  background: linear-gradient(to top, oklch(12% 0.02 265 / 0.85), transparent);
+  color: var(--color-portfolio-text);
+}
+
+.captionTitle {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.captionMeta {
+  font-size: 13px;
+  color: var(--color-portfolio-text-muted);
+}
+
+/* Открытие кейса: остальные обложки гаснут, возвращаются мгновенно (клон в этот момент уже убран) */
+.scatter {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-scatter) var(--ease-standard);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      --tunnel-step: 55dvh;
+
+      /* Длина хода = число обложек × шаг; стадия занимает ровно видимую область скроллера */
+      height: calc(100dvh - var(--bottom-bar-height) + var(--count) * var(--tunnel-step));
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: calc(100dvh - var(--bottom-bar-height));
+      padding: 0;
+      overflow: clip;
+      perspective: 1100px;
+      perspective-origin: 50% 45%;
+    }
+
+    /* preserve-3d — чтобы пролетающая мимо обложка закрывала следующую по глубине, а не по порядку в DOM */
+    .cards {
+      position: absolute;
+      inset: 0;
+      display: block;
+      transform-style: preserve-3d;
+    }
+
+    .card {
+      --spread: 1;
+      --x: -200px;
+      --y: -70px;
+      --step: calc(1 / (var(--count) + 1));
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      opacity: 0;
+      transform: translate3d(var(--x), var(--y), -1600px);
+      animation: tunnel-fly linear both;
+      animation-timeline: --tunnel;
+      animation-range: calc((var(--i) - 1) * var(--step) * 100%)
+        calc((var(--i) + 2) * var(--step) * 100%);
+    }
+
+    /* Первая обложка стартует уже по центру: у неё только вторая половина пролёта */
+    .card:first-child {
+      opacity: 1;
+      transform: none;
+      animation-name: tunnel-fly-first;
+      animation-range: 0% calc(1.5 * var(--step) * 100%);
+    }
+
+    /* Разброс по сторонам: чередуем 4 позиции, чтобы соседние обложки не шли строго друг за другом */
+    .card:nth-child(4n + 2) {
+      --x: 220px;
+      --y: 50px;
+    }
+    .card:nth-child(4n + 3) {
+      --x: -140px;
+      --y: 80px;
+    }
+    .card:nth-child(4n + 4) {
+      --x: 240px;
+      --y: -60px;
+    }
+
+    .hint {
+      position: absolute;
+      left: var(--space-7);
+      bottom: var(--space-6);
+      display: block;
+      font-size: 13px;
+      color: var(--color-portfolio-text-muted);
+      pointer-events: none;
+    }
+
+    .progress {
+      position: absolute;
+      left: var(--space-7);
+      right: var(--space-7);
+      bottom: var(--space-5);
+      display: block;
+      height: 2px;
+      background: var(--color-border);
+      pointer-events: none;
+    }
+
+    .progressFill {
+      display: block;
+      height: 100%;
+      background: var(--color-portfolio-text);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      animation: tunnel-progress linear both;
+      animation-timeline: --tunnel;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scatter {
+    transition: none;
+  }
+}
+
+/* pointer-events внутри анимации: кликабельна только обложка у центра — прозрачные и пролетающие
+   мимо иначе перехватывали бы клики */
+@keyframes tunnel-fly {
+  0% {
+    transform: translate3d(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread)), -1600px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  28% {
+    opacity: 1;
+  }
+  33% {
+    pointer-events: none;
+  }
+  34% {
+    pointer-events: auto;
+  }
+  50% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  62% {
+    pointer-events: auto;
+  }
+  63% {
+    pointer-events: none;
+  }
+  85% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(
+      calc(var(--x) * var(--spread) * -1.4),
+      calc(var(--y) * var(--spread) * -1.4),
+      700px
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes tunnel-fly-first {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  16% {
+    opacity: 1;
+  }
+  24% {
+    pointer-events: auto;
+  }
+  25% {
+    pointer-events: none;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(
+      calc(var(--x) * var(--spread) * -1.4),
+      calc(var(--y) * var(--spread) * -1.4),
+      700px
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes tunnel-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* брейкпоинт синхронизирован с BREAKPOINT_MOBILE в shared/config/constants.ts */
+@media (max-width: 768px) {
+  .card {
+    --spread: 0.3;
+  }
+
+  .hint {
+    left: var(--space-5);
+  }
+
+  .progress {
+    left: var(--space-5);
+    right: var(--space-5);
+  }
+}
