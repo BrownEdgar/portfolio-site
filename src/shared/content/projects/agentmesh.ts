@@ -28,7 +28,7 @@ export const agentmesh: Project = {
       type: 'intro',
       summary:
         'AgentMesh turns a plain-language research task into a coordinated run of dozens of AI agents. A user describes what to find and where. The system picks the agents, collects and verifies data and returns a report as an Excel or PDF file.',
-      role: 'Frontend Developer',
+      role: 'Full-Stack Engineer and System Architect',
       team: ['Frontend Engineering', 'Backend Engineering', 'AI Engineering'],
       deliverables: [
         'Client research workspace',

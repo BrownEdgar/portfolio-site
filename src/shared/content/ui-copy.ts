@@ -2,6 +2,11 @@
 export const UI_COPY = {
   desktop: {
     heading: 'Desktop',
+    wallpaper: {
+      eyebrow: 'Portfolio · 2026',
+      tagline:
+        'Owning products end to end: UI, APIs, data and infrastructure, with AI features on top.',
+    },
     window: {
       minimizeLabel: 'Minimize window',
       shadeLabel: 'Shade window',
@@ -28,7 +33,7 @@ export const UI_COPY = {
         caption: (title: string, type: string) => `${title} · ${type}`,
       },
       book: {
-        downloadLabel: 'Download CV (PDF)',
+        downloadLabel: 'Download resume (PDF)',
         prevLabel: 'Previous page',
         nextLabel: 'Next page',
         counter: (current: number, total: number) => `Page ${current} of ${total}`,
@@ -42,11 +47,11 @@ export const UI_COPY = {
         subjectPlaceholder: 'What is this about?',
         messageLabel: 'Message',
         messagePlaceholder: 'Write your message…',
-        confirmLabel: 'Type "send" to confirm',
+        confirmLabel: 'Type “send” to confirm',
         confirmPlaceholder: 'send',
         submitLabel: 'Send',
         sendingLabel: 'Sending…',
-        sentMessage: "Thanks — your message is on its way. I'll get back to you soon.",
+        sentMessage: 'Thanks — your message is on its way. I’ll get back to you soon.',
         errorMessage: 'Something went wrong sending this. Please try again in a moment.',
         misconfiguredMessage: 'The contact form is not configured yet.',
       },
@@ -64,6 +69,12 @@ export const UI_COPY = {
   portfolio: {
     heading: 'Portfolio',
     backToDesktop: '↑ Desktop',
+    scrollHint: 'Scroll to explore',
+    viewSwitcher: {
+      label: 'Layout',
+      tunnel: 'Tunnel',
+      index: 'Index',
+    },
   },
   bottomBar: {
     logo: 'Portfolio',
@@ -71,7 +82,7 @@ export const UI_COPY = {
   caseStudy: {
     closeLabel: 'Close case study',
     nextLabel: 'Next:',
-    endLabel: "You've reached the end",
+    endLabel: 'You’ve reached the end',
     dialogLabel: 'Case study',
     intro: {
       taskLabel: 'Task',

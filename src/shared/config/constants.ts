@@ -19,5 +19,9 @@ export const WINDOWS_STORAGE_KEY = 'portfolio:windows'
 // Размер и каскадное смещение новых окон по умолчанию — визуальные константы, подбираются глазами
 export const WINDOW_DEFAULT_WIDTH = 420
 export const WINDOW_DEFAULT_HEIGHT = 320
-export const WINDOW_CASCADE_BASE = 96
-export const WINDOW_CASCADE_STEP = 32
+
+// Автораскладка новых окон: поле от краёв, шаг сетки поиска, зазор между окнами и запас снизу под док
+export const WINDOW_PLACEMENT_MARGIN = 48
+export const WINDOW_PLACEMENT_STEP = 24
+export const WINDOW_PLACEMENT_GAP = 16
+export const WINDOW_DOCK_RESERVE = 110

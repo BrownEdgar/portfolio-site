@@ -27,11 +27,10 @@ export const athletes411: Project = {
       type: 'intro',
       summary:
         'Athletes411 is a sports platform that combines a social network, a statistics portal and a news feed, with a mobile app for fans and athletes. It offers real-time updates, detailed stats and live scores across sports.',
-      role: 'Frontend & Mobile Developer',
+      role: 'Frontend Developer',
       team: ['Frontend Engineering', 'Mobile Engineering', 'Backend Engineering', 'UI/UX Design'],
       deliverables: [
         'Web application',
-        'Mobile app',
         'Athlete profiles and feed',
         'Live scores and statistics',
       ],
@@ -70,7 +69,7 @@ export const athletes411: Project = {
     { type: 'heading', level: 2, text: 'Marketplace and courses' },
     {
       type: 'text',
-      text: 'A separate marketplace lets trainers and athletes publish courses and paid or free content. Cards show the level, duration, author and price. The side panel filters by interests (sports, fitness, betting), content type and rating, and the tabs separate the marketplace, purchases and the user own creations.',
+      text: 'A separate marketplace lets trainers and athletes publish courses and paid or free content. Cards show the level, duration, author and price. The side panel filters by interests (sports, fitness, betting), content type and rating, and the tabs separate the marketplace, purchases and their own creations.',
     },
     {
       type: 'image-full',
@@ -101,7 +100,7 @@ export const athletes411: Project = {
     { type: 'heading', level: 2, text: 'Tech stack' },
     {
       type: 'text',
-      text: 'Backend in C# and .NET, web frontend in React.js, mobile app in React Native. Data is stored in PostgreSQL, search runs on ElasticSearch, live events go through Kafka, and the services run in Docker.',
+      text: 'The backend is written in C# and .NET by the VECTO Digital team, with PostgreSQL for data, ElasticSearch for search, Kafka for live events and Docker for the services. I built the web frontend in Next.js.',
     },
     { type: 'spacer', size: 'lg' },
   ],

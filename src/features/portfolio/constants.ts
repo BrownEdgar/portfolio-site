@@ -1,6 +1,8 @@
-// Узкая центральная полоса скроллера считается "активной зоной" для IntersectionObserver на мобильной
-// горизонтальной раскладке (раздел 4.7): обложка в этой полосе обновляет meta-блок
-export const MOBILE_ACTIVE_COVER_ROOT_MARGIN = '0px -45% 0px -45%'
+// Ключ localStorage для выбранной раскладки страницы /work
+export const VIEW_MODE_STORAGE_KEY = 'portfolio:work-view'
 
-// Доля высоты окна, которую стопка не должна заполнять сверху при скролле: оставляет место под meta-блок
-export const STACK_SCROLL_TOP_RESERVE_RATIO = 0.15
+// Активной в раскладке Index считается строка, пересекающая горизонтальную линию по центру скроллера
+export const INDEX_ACTIVE_ROOT_MARGIN = '-50% 0px -50% 0px'
+
+// Число разрядов в порядковом номере проекта в списке («01», «02»…)
+export const INDEX_NUMBER_DIGITS = 2

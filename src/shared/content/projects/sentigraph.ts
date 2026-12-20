@@ -27,7 +27,7 @@ export const sentigraph: Project = {
       type: 'intro',
       summary:
         'Sentigraph AI is a report and analytics platform that analyzes sentiment and emotional context in text data. Beyond numeric reports, it shows how people feel, not only what they did.',
-      role: 'Frontend & Mobile Developer',
+      role: 'Full-Stack Engineer',
       team: ['Frontend Engineering', 'Backend Engineering', 'AI Engineering', 'Product Design'],
       deliverables: [
         'Web platform',

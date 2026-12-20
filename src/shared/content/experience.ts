@@ -9,13 +9,13 @@ export interface ExperienceEntry {
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'orange-lab',
-    company: 'Orange-Lab',
+    company: 'OrangeLab',
     role: 'Founding Full-Stack Engineer / System Architect',
     period: '2026 — present',
     highlights: [
       'Sole engineer behind two production platforms built from scratch — a telehealth product and a multi-agent orchestration system — owning architecture, backend, frontend and deployment',
       'Built an AI intake + RAG pipeline feeding a versioned deterministic rule engine that routes cases between medical and coaching tracks without the LLM making clinical decisions',
-      'Designed the multi-agent core: a need-based planner / executor / re-planner over a registry of 49 LLM agents, with model-cascade routing, per-run token budgets, SSE streaming and human-in-the-loop approval gates',
+      'Designed the multi-agent core: a need-based planner / executor / re-planner over a registry of 51 LLM agents, with model-cascade routing, per-run token budgets, SSE streaming and human-in-the-loop approval gates',
     ],
   },
   {
@@ -32,10 +32,10 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'vecto-digital',
     company: 'VECTO Digital',
-    role: 'Frontend & Mobile Developer',
+    role: 'Full-Stack Developer',
     period: '2025 — 2026',
     highlights: [
-      'Worked on two production products: Sentigraph AI (AI-powered sentiment analysis) and Athletes411 (social networking platform for athletes) on Next.js, React Native, Node.js and MongoDB',
+      'Worked on two production products: built Sentigraph AI (AI-powered sentiment analysis) full-stack on Next.js, Node.js and MongoDB, and developed the Next.js frontend of Athletes411 (social networking platform for athletes)',
       'Integrated the Claude API with a RAG pipeline for context-aware AI features via vector search, and introduced Cursor AI into the team’s workflow',
     ],
   },
@@ -74,7 +74,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
   {
     id: 'abm',
-    company: 'ABM (Arm Bold Mind)',
+    company: 'Armenian Bold Mind (ABM)',
     role: 'Full Stack Developer',
     period: '2020 — 2022',
     highlights: [
@@ -84,18 +84,18 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
   {
     id: 'smart-technology',
-    company: '"Smart Technology" LLC',
-    role: 'MERN Stack Tutor',
+    company: '“Smart Technology” LLC',
+    role: 'MERN Stack Tutor (part-time)',
     period: '2019 — 2024',
     highlights: [
-      'Taught more than 400 students modern MERN stack development',
+      'Taught modern MERN stack development part-time, reaching 400+ students in total together with CUBE SOLUTIONS',
       'Delivered courses on HTML, CSS, JavaScript, TypeScript, React, Redux, Node.js and Express',
       'Mentored students from fundamentals to production-ready applications',
     ],
   },
   {
     id: 'mvs-soft',
-    company: '"MVS Soft" Company',
+    company: '“MVS Soft” Company',
     role: 'Web Developer',
     period: '2018 — 2019',
     highlights: [
